@@ -1,0 +1,4 @@
+interface:
+  display_name: "python-run"
+  short_description: "Run Python scripts and one-liners with uv"
+  default_prompt: "Use $python-run to execute Python code with uv run, with optional Python versions and --with dependencies."

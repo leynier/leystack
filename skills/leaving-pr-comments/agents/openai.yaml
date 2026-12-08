@@ -1,0 +1,4 @@
+interface:
+  display_name: "Leaving PR Comments"
+  short_description: "Write GitHub PR comments in the user's voice"
+  default_prompt: "Use $leaving-pr-comments when posting this GitHub comment."

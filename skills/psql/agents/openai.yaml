@@ -1,0 +1,4 @@
+interface:
+  display_name: "psql"
+  short_description: "Run PostgreSQL queries from terminal with psql"
+  default_prompt: "Use psql best practices to connect, run, and automate PostgreSQL queries safely."

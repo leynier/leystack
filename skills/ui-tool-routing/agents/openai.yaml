@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI Tool Routing"
+  short_description: "Choose the right browser, desktop, or device tool"
+  default_prompt: "Use $ui-tool-routing to choose an appropriate tool for this UI task."

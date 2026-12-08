@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Loop"
+  short_description: "Review changes with a read-only reviewer on another model"
+  default_prompt: "Use $review-loop to review this change and fix actionable findings."

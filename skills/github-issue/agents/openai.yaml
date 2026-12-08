@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitHub Issue"
+  short_description: "Draft and create well-formed GitHub issues"
+  default_prompt: "Use $github-issue to draft, confirm, and create the GitHub issue."

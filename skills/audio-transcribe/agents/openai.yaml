@@ -1,0 +1,4 @@
+interface:
+  display_name: "Audio Transcribe"
+  short_description: "Transcribe audio and voice notes with OpenAI"
+  default_prompt: "Use $audio-transcribe to transcribe the audio file."
