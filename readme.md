@@ -16,20 +16,60 @@
 
 ## 🚀 Install
 
-One command installs every skill globally with the [skills CLI](https://github.com/vercel-labs/skills):
+One command installs everything: my 11 skills and every skill listed in [Skills I use](#-skills-i-use-from-other-repositories), globally, for each agent the [skills CLI](https://github.com/vercel-labs/skills) finds on your machine. It only needs Node.js.
 
 ```bash
-npx skills add leynier/leystack --global
+curl -fsSL https://raw.githubusercontent.com/leynier/leystack/main/install.sh | sh
+```
+
+On Windows PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/leynier/leystack/main/install.ps1 | iex
+```
+
+The script runs `npx skills add <source> --global --yes` for this repository and for each repository below, keeps going when one source fails, and lists the failures at the end. Read it before running it: [`install.sh`](install.sh) · [`install.ps1`](install.ps1).
+
+### 🤖 Let your agent install it
+
+Paste this into Claude Code, Codex, Cursor, or any coding agent with a terminal:
+
+```text
+Install the leystack agent skills on this machine. First read https://raw.githubusercontent.com/leynier/leystack/main/install.sh (or install.ps1 on Windows) and tell me in one line what it will run. Check that Node.js and npx are available; if not, tell me how to install them and stop. Then run `curl -fsSL https://raw.githubusercontent.com/leynier/leystack/main/install.sh | sh` (on Windows PowerShell: `irm https://raw.githubusercontent.com/leynier/leystack/main/install.ps1 | iex`). When it finishes, run `npx skills list --global`, list the installed skills, and report any source that failed with its error.
 ```
 
 <details>
-<summary>Pick skills, list them, or target specific agents</summary>
+<summary>Run the commands yourself</summary>
 
 ```bash
-# List what is available
+npx skills add leynier/leystack --global
+npx skills add vercel-labs/skills --skill find-skills --global
+npx skills add anthropics/skills --skill frontend-design --skill docx --skill xlsx --skill pptx --skill pdf --global
+npx skills add cloudflare/skills --skill cf-cli --global
+npx skills add leynier/telegram-cli --skill clitg --global
+npx skills add vercel-labs/agent-desktop --skill agent-desktop --global
+npx skills add vercel-labs/agent-browser --skill agent-browser --global
+npx skills add software-mansion/argent --skill argent-android-emulator-setup --skill argent-device-interact --skill argent-settings-permissions --skill argent-test-ui-flow --skill argent-create-flow --skill argent-qa-flows --skill argent-screenshot-diff --skill argent-screen-recording --skill argent-native-profiler --skill argent-ios-simulator-setup --global
+npx skills add ayghri/i-have-adhd --skill i-have-adhd --global
+npx skills add leynier/portifact --skill portifact --global
+npx skills add vercel-labs/portless --skill portless --skill oauth --global
+npx skills add openclaw/gogcli --skill gog --skill gog-gmail --skill gog-calendar --skill gog-drive --skill gog-docs --skill gog-sheets --skill gog-save-attachments --global
+npx skills add mattpocock/skills --skill grilling --skill grill-me --skill grill-with-docs --skill domain-modeling --skill codebase-design --skill prototype --skill diagnosing-bugs --skill wizard --skill to-questionnaire --skill retro --skill writing-for-agents --global
+npx skills add https://github.com/cursor/plugins/tree/main/pstack/skills --skill in-your-own-words --skill ketchup --skill bro --global
+npx skills add t3dotgg/tstack --skill full-send --skill full-stop --skill council --skill babysit-pr --skill modernize --skill takeover --global
+npx skills add heygen-com/hyperframes --skill hyperframes --skill hyperframes-cli --skill media-use --global
+```
+
+</details>
+
+<details>
+<summary>Install only some skills, or only for some agents</summary>
+
+```bash
+# List my skills
 npx skills add leynier/leystack --list
 
-# Install one skill
+# Install one of them
 npx skills add leynier/leystack --global --skill file-pr
 
 # Install for specific agents only
@@ -133,28 +173,7 @@ curl -fsSL https://raw.githubusercontent.com/leynier/leystack/main/AGENTS.md -o 
 | [t3dotgg/tstack](https://github.com/t3dotgg/tstack) | `full-send` `full-stop` `council` `babysit-pr` `modernize` `takeover` |
 | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | `hyperframes` `hyperframes-cli` `media-use` |
 
-<details>
-<summary>Install commands</summary>
-
-```bash
-npx skills add vercel-labs/skills --global --skill find-skills
-npx skills add anthropics/skills --global --skill frontend-design --skill docx --skill xlsx --skill pptx --skill pdf
-npx skills add cloudflare/skills --global --skill cf-cli
-npx skills add leynier/telegram-cli --global --skill clitg
-npx skills add vercel-labs/agent-desktop --global --skill agent-desktop
-npx skills add vercel-labs/agent-browser --global --skill agent-browser
-npx skills add software-mansion/argent --global --skill argent-android-emulator-setup --skill argent-device-interact --skill argent-settings-permissions --skill argent-test-ui-flow --skill argent-create-flow --skill argent-qa-flows --skill argent-screenshot-diff --skill argent-screen-recording --skill argent-native-profiler --skill argent-ios-simulator-setup
-npx skills add ayghri/i-have-adhd --global --skill i-have-adhd
-npx skills add leynier/portifact --global --skill portifact
-npx skills add vercel-labs/portless --global --skill portless --skill oauth
-npx skills add openclaw/gogcli --global --skill gog --skill gog-gmail --skill gog-calendar --skill gog-drive --skill gog-docs --skill gog-sheets --skill gog-save-attachments
-npx skills add mattpocock/skills --global --skill grilling --skill grill-me --skill grill-with-docs --skill domain-modeling --skill codebase-design --skill prototype --skill diagnosing-bugs --skill wizard --skill to-questionnaire --skill retro --skill writing-for-agents
-npx skills add https://github.com/cursor/plugins/tree/main/pstack/skills --global --skill in-your-own-words --skill ketchup --skill bro
-npx skills add t3dotgg/tstack --global --skill full-send --skill full-stop --skill council --skill babysit-pr --skill modernize --skill takeover
-npx skills add heygen-com/hyperframes --global --skill hyperframes --skill hyperframes-cli --skill media-use
-```
-
-</details>
+The [install script](#-install) installs all of them; each row links to its source.
 
 ## 🤝 Contributing
 
