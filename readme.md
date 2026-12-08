@@ -153,7 +153,7 @@ curl -fsSL https://raw.githubusercontent.com/leynier/leystack/main/AGENTS.md -o 
 > [!WARNING]
 > Both commands overwrite the existing file. Merge by hand if you already have global instructions. Some sections name skills from this repository or from the list below.
 
-## 💜 Skills I use from other repositories
+## 🩵 Skills I use from other repositories
 
 | Source | Skills |
 | --- | --- |
