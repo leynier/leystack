@@ -70,4 +70,4 @@ Both commands overwrite the existing file. Some sections name skills from this r
 
 ## License
 
-[MIT](LICENSE). Skills adapted from other repositories keep their upstream `LICENSE` file in their folder.
+[MIT](license). Skills adapted from other repositories keep their upstream `LICENSE` file in their folder.
