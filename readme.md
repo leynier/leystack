@@ -1,73 +1,172 @@
-# leystack
+<div align="center">
 
-Agent skills and global instructions by Leynier Gutiérrez González, for any coding agent that loads `SKILL.md` skills (Claude Code, Codex, Cursor, OpenCode, GitHub Copilot, and others).
+# ⚡ leystack
 
-This repository is generated from a private configuration repository, so pull requests are applied there by hand and synced back.
+**The agent skills and global instructions I use every day with Claude Code, Codex, Cursor, and any agent that loads SKILL.md.**
 
-## Install
+[![License: MIT](https://img.shields.io/badge/license-MIT-22c55e?style=for-the-badge)](license) [![Skills](https://img.shields.io/badge/skills-11-8b5cf6?style=for-the-badge)](#-skills) [![npx skills add](https://img.shields.io/badge/npx-skills%20add-111827?style=for-the-badge&logo=npm)](#-install) [![Website](https://img.shields.io/badge/leynier.dev-visit-f97316?style=for-the-badge)](https://leynier.dev)
 
-Install every skill globally with the [skills CLI](https://github.com/vercel-labs/skills):
+**Works with** Claude Code · Codex · Cursor · GitHub Copilot · OpenCode · Amp · Antigravity
+
+[Install](#-install) · [Skills](#-skills) · [Global instructions](#-global-instructions) · [Skills I use](#-skills-i-use-from-other-repositories) · [leynier.dev](https://leynier.dev)
+
+</div>
+
+---
+
+## 🚀 Install
+
+One command installs every skill globally with the [skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
 npx skills add leynier/leystack --global
 ```
 
-Pick skills, or list them first:
+<details>
+<summary>Pick skills, list them, or target specific agents</summary>
 
 ```bash
-npx skills add leynier/leystack --global --skill audio-transcribe
+# List what is available
 npx skills add leynier/leystack --list
+
+# Install one skill
+npx skills add leynier/leystack --global --skill file-pr
+
+# Install for specific agents only
+npx skills add leynier/leystack --global --agent claude-code --agent codex
 ```
 
-Add `--agent <name>` to install for specific agents only, such as `--agent claude-code --agent codex`.
+</details>
 
-## Skills
+## 🧰 Skills
 
-| Skill | Description |
+11 skills, each a self-contained folder in [`skills/`](skills) with its own `SKILL.md`.
+
+### 🔀 Git and GitHub
+
+| Skill | What it does |
 | --- | --- |
-| [`audio-transcribe`](skills/audio-transcribe/SKILL.md) | Transcribe audio and video (voice notes from Telegram or WhatsApp, meetings, calls, recordings) with the OpenAI transcription API, including long files and optional speaker labels. Use when the user shares or points to an audio/video file and needs its text, a summary, or answers about what was said. |
-| [`file-pr`](skills/file-pr/SKILL.md) | File a concise pull request. Use when the user asks to file, open, or create a PR. Adapted from [t3dotgg/tstack](https://github.com/t3dotgg/tstack) (MIT). |
-| [`github-issue`](skills/github-issue/SKILL.md) | Draft and create well-formed GitHub issues with the gh CLI, including attachments, sub-issues, dependencies, issue types, templates, and issue artifacts. Use when the user asks to open, file, report, or structure a GitHub issue, or to attach files, link parent/child or blocking issues. |
-| [`leaving-pr-comments`](skills/leaving-pr-comments/SKILL.md) | Write and post GitHub comments on the user's behalf, including top-level PR comments, inline review comments, replies to reviewers or bots, and explanations posted before resolving or dismissing feedback. Use whenever a GitHub comment is posted for the user; not for PR descriptions or commit messages. Based on [t3dotgg/tstack](https://github.com/t3dotgg/tstack) (MIT). |
-| [`psql`](skills/psql/SKILL.md) | Run PostgreSQL queries and SQL scripts with psql, or diagnose psql connection and execution failures. |
-| [`python-run`](skills/python-run/SKILL.md) | Run Python snippets or utility scripts with uv, including temporary dependencies and requested interpreter versions. |
-| [`research`](skills/research/SKILL.md) | Research a question against primary sources in a background agent, present the cited findings as an easy-to-navigate inline HTML page, and save a Markdown copy outside the repository only when the user asks. User-invoked. Based on [mattpocock/skills](https://github.com/mattpocock/skills) (MIT). |
-| [`review-loop`](skills/review-loop/SKILL.md) | Run an iterative review-and-fix loop with a read-only reviewer on another model, delegated through T3 Code when available and otherwise an external CLI (codex, claude, copilot, cursor, and others). Use when the user asks to review uncommitted changes or a branch and wants the valid findings fixed. |
-| [`sol-loop`](skills/sol-loop/SKILL.md) | Use when the user says "sol loop". Adapted from [t3dotgg/tstack](https://github.com/t3dotgg/tstack) (MIT). |
-| [`ui-tool-routing`](skills/ui-tool-routing/SKILL.md) | Choose between browse, Agent Browser, Agent Desktop, Argent, and an existing Playwright suite for website, desktop, or device interaction. Use before choosing an automation tool when several of these routes could fit the task, and when browse reports that the user's browser is not connected. |
-| [`wacli`](skills/wacli/SKILL.md) | Use wacli to search or sync WhatsApp history, or send messages to third parties. |
+| [`file-pr`](skills/file-pr/SKILL.md) | Open a concise pull request with a clear title and description.<br><sub>Adapted from [t3dotgg/tstack](https://github.com/t3dotgg/tstack) · MIT</sub> |
+| [`github-issue`](skills/github-issue/SKILL.md) | Draft and file well-formed GitHub issues with attachments, sub-issues, and dependencies. |
+| [`leaving-pr-comments`](skills/leaving-pr-comments/SKILL.md) | Write PR comments and review replies that read as yours, with no agent attribution.<br><sub>Inspired by [t3dotgg/tstack](https://github.com/t3dotgg/tstack) · MIT</sub> |
 
-## Global instructions
+### 🔁 Review loops
 
-[`AGENTS.md`](AGENTS.md) holds the instructions I give every agent. Copy it to where your agent reads global instructions, for example:
+| Skill | What it does |
+| --- | --- |
+| [`review-loop`](skills/review-loop/SKILL.md) | Run review-and-fix rounds with a read-only reviewer on another model until it approves. |
+| [`sol-loop`](skills/sol-loop/SKILL.md) | Say "sol loop" to have GPT Sol review your changes in a loop before you file a PR.<br><sub>Adapted from [t3dotgg/tstack](https://github.com/t3dotgg/tstack) · MIT</sub> |
+
+### 🗄️ Data and scripts
+
+| Skill | What it does |
+| --- | --- |
+| [`psql`](skills/psql/SKILL.md) | Run PostgreSQL queries and scripts, and diagnose connection failures. |
+| [`python-run`](skills/python-run/SKILL.md) | Run Python snippets and scripts with uv, temporary dependencies included. |
+
+### 🔎 Research and media
+
+| Skill | What it does |
+| --- | --- |
+| [`research`](skills/research/SKILL.md) | Research a question against primary sources and get the cited findings as an HTML page.<br><sub>Inspired by [mattpocock/skills](https://github.com/mattpocock/skills) · MIT</sub> |
+| [`audio-transcribe`](skills/audio-transcribe/SKILL.md) | Transcribe voice notes, meetings, and recordings with OpenAI, with optional speaker labels. |
+
+### 🤖 Automation
+
+| Skill | What it does |
+| --- | --- |
+| [`ui-tool-routing`](skills/ui-tool-routing/SKILL.md) | Pick the right tool to drive a website, desktop app, or device. |
+| [`wacli`](skills/wacli/SKILL.md) | Search, sync, and send WhatsApp messages from the terminal with wacli. |
+
+## 📜 Global instructions
+
+[`AGENTS.md`](AGENTS.md) is the prompt I give every agent: how to scope the work, plan it, report back, use git, and clean up afterwards.
+
+<details>
+<summary>12 sections</summary>
+
+- Scope and Completion
+- Planning and Tracking
+- Communication and Session Titles
+- Output Shape
+- Git and Pull Requests
+- Worktrees
+- Clipboard
+- Shared Documents
+- Cleanup
+- Markup Line Breaks
+- UI Tool Selection
+- Argent
+
+</details>
+
+Copy it to where your agent reads global instructions:
 
 ```bash
+# Codex
 curl -fsSL https://raw.githubusercontent.com/leynier/leystack/main/AGENTS.md -o ~/.codex/AGENTS.md
+
+# Claude Code
 curl -fsSL https://raw.githubusercontent.com/leynier/leystack/main/AGENTS.md -o ~/.claude/CLAUDE.md
 ```
 
-Both commands overwrite the existing file. Some sections name skills from this repository or from the list below.
+> [!WARNING]
+> Both commands overwrite the existing file. Merge by hand if you already have global instructions. Some sections name skills from this repository or from the list below.
 
-## Skills I use from other repositories
+## 💜 Skills I use from other repositories
 
-| Source | Skills | Install |
-| --- | --- | --- |
-| [vercel-labs/skills](https://github.com/vercel-labs/skills) | `find-skills` | `npx skills add vercel-labs/skills --global --skill find-skills` |
-| [anthropics/skills](https://github.com/anthropics/skills) | `frontend-design`, `docx`, `xlsx`, `pptx`, `pdf` | `npx skills add anthropics/skills --global --skill frontend-design --skill docx --skill xlsx --skill pptx --skill pdf` |
-| [cloudflare/skills](https://github.com/cloudflare/skills) | `cf-cli` | `npx skills add cloudflare/skills --global --skill cf-cli` |
-| [leynier/telegram-cli](https://github.com/leynier/telegram-cli) | `clitg` | `npx skills add leynier/telegram-cli --global --skill clitg` |
-| [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) | `agent-desktop` | `npx skills add vercel-labs/agent-desktop --global --skill agent-desktop` |
-| [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | `agent-browser` | `npx skills add vercel-labs/agent-browser --global --skill agent-browser` |
-| [software-mansion/argent](https://github.com/software-mansion/argent) | `argent-android-emulator-setup`, `argent-device-interact`, `argent-settings-permissions`, `argent-test-ui-flow`, `argent-create-flow`, `argent-qa-flows`, `argent-screenshot-diff`, `argent-screen-recording`, `argent-native-profiler`, `argent-ios-simulator-setup` | `npx skills add software-mansion/argent --global --skill argent-android-emulator-setup --skill argent-device-interact --skill argent-settings-permissions --skill argent-test-ui-flow --skill argent-create-flow --skill argent-qa-flows --skill argent-screenshot-diff --skill argent-screen-recording --skill argent-native-profiler --skill argent-ios-simulator-setup` |
-| [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | `i-have-adhd` | `npx skills add ayghri/i-have-adhd --global --skill i-have-adhd` |
-| [leynier/portifact](https://github.com/leynier/portifact) | `portifact` | `npx skills add leynier/portifact --global --skill portifact` |
-| [vercel-labs/portless](https://github.com/vercel-labs/portless) | `portless`, `oauth` | `npx skills add vercel-labs/portless --global --skill portless --skill oauth` |
-| [openclaw/gogcli](https://github.com/openclaw/gogcli) | `gog`, `gog-gmail`, `gog-calendar`, `gog-drive`, `gog-docs`, `gog-sheets`, `gog-save-attachments` | `npx skills add openclaw/gogcli --global --skill gog --skill gog-gmail --skill gog-calendar --skill gog-drive --skill gog-docs --skill gog-sheets --skill gog-save-attachments` |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | `grilling`, `grill-me`, `grill-with-docs`, `domain-modeling`, `codebase-design`, `prototype`, `diagnosing-bugs`, `wizard`, `to-questionnaire`, `retro`, `writing-for-agents` | `npx skills add mattpocock/skills --global --skill grilling --skill grill-me --skill grill-with-docs --skill domain-modeling --skill codebase-design --skill prototype --skill diagnosing-bugs --skill wizard --skill to-questionnaire --skill retro --skill writing-for-agents` |
-| [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills) | `in-your-own-words`, `ketchup`, `bro` | `npx skills add https://github.com/cursor/plugins/tree/main/pstack/skills --global --skill in-your-own-words --skill ketchup --skill bro` |
-| [t3dotgg/tstack](https://github.com/t3dotgg/tstack) | `full-send`, `full-stop`, `council`, `babysit-pr`, `modernize`, `takeover` | `npx skills add t3dotgg/tstack --global --skill full-send --skill full-stop --skill council --skill babysit-pr --skill modernize --skill takeover` |
-| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | `hyperframes`, `hyperframes-cli`, `media-use` | `npx skills add heygen-com/hyperframes --global --skill hyperframes --skill hyperframes-cli --skill media-use` |
+| Source | Skills |
+| --- | --- |
+| [vercel-labs/skills](https://github.com/vercel-labs/skills) | `find-skills` |
+| [anthropics/skills](https://github.com/anthropics/skills) | `frontend-design` `docx` `xlsx` `pptx` `pdf` |
+| [cloudflare/skills](https://github.com/cloudflare/skills) | `cf-cli` |
+| [leynier/telegram-cli](https://github.com/leynier/telegram-cli) | `clitg` |
+| [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) | `agent-desktop` |
+| [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | `agent-browser` |
+| [software-mansion/argent](https://github.com/software-mansion/argent) | `argent-android-emulator-setup` `argent-device-interact` `argent-settings-permissions` `argent-test-ui-flow` `argent-create-flow` `argent-qa-flows` `argent-screenshot-diff` `argent-screen-recording` `argent-native-profiler` `argent-ios-simulator-setup` |
+| [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | `i-have-adhd` |
+| [leynier/portifact](https://github.com/leynier/portifact) | `portifact` |
+| [vercel-labs/portless](https://github.com/vercel-labs/portless) | `portless` `oauth` |
+| [openclaw/gogcli](https://github.com/openclaw/gogcli) | `gog` `gog-gmail` `gog-calendar` `gog-drive` `gog-docs` `gog-sheets` `gog-save-attachments` |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | `grilling` `grill-me` `grill-with-docs` `domain-modeling` `codebase-design` `prototype` `diagnosing-bugs` `wizard` `to-questionnaire` `retro` `writing-for-agents` |
+| [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills) | `in-your-own-words` `ketchup` `bro` |
+| [t3dotgg/tstack](https://github.com/t3dotgg/tstack) | `full-send` `full-stop` `council` `babysit-pr` `modernize` `takeover` |
+| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | `hyperframes` `hyperframes-cli` `media-use` |
 
-## License
+<details>
+<summary>Install commands</summary>
 
-[MIT](license). Skills adapted from other repositories keep their upstream `LICENSE` file in their folder.
+```bash
+npx skills add vercel-labs/skills --global --skill find-skills
+npx skills add anthropics/skills --global --skill frontend-design --skill docx --skill xlsx --skill pptx --skill pdf
+npx skills add cloudflare/skills --global --skill cf-cli
+npx skills add leynier/telegram-cli --global --skill clitg
+npx skills add vercel-labs/agent-desktop --global --skill agent-desktop
+npx skills add vercel-labs/agent-browser --global --skill agent-browser
+npx skills add software-mansion/argent --global --skill argent-android-emulator-setup --skill argent-device-interact --skill argent-settings-permissions --skill argent-test-ui-flow --skill argent-create-flow --skill argent-qa-flows --skill argent-screenshot-diff --skill argent-screen-recording --skill argent-native-profiler --skill argent-ios-simulator-setup
+npx skills add ayghri/i-have-adhd --global --skill i-have-adhd
+npx skills add leynier/portifact --global --skill portifact
+npx skills add vercel-labs/portless --global --skill portless --skill oauth
+npx skills add openclaw/gogcli --global --skill gog --skill gog-gmail --skill gog-calendar --skill gog-drive --skill gog-docs --skill gog-sheets --skill gog-save-attachments
+npx skills add mattpocock/skills --global --skill grilling --skill grill-me --skill grill-with-docs --skill domain-modeling --skill codebase-design --skill prototype --skill diagnosing-bugs --skill wizard --skill to-questionnaire --skill retro --skill writing-for-agents
+npx skills add https://github.com/cursor/plugins/tree/main/pstack/skills --global --skill in-your-own-words --skill ketchup --skill bro
+npx skills add t3dotgg/tstack --global --skill full-send --skill full-stop --skill council --skill babysit-pr --skill modernize --skill takeover
+npx skills add heygen-com/hyperframes --global --skill hyperframes --skill hyperframes-cli --skill media-use
+```
+
+</details>
+
+## 🤝 Contributing
+
+> [!NOTE]
+> This repository is generated from my private configuration, so I apply pull requests there by hand and sync them back. Issues and ideas are welcome.
+
+## 📄 License
+
+[MIT](license) © 2026 [Leynier Gutiérrez González](https://leynier.dev). Skills adapted from other repositories keep their upstream `LICENSE` file in their folder.
+
+<div align="center">
+
+<sub>Built by <a href="https://leynier.dev">Leynier</a> · ⭐ Star the repo if a skill saves you time</sub>
+
+</div>
