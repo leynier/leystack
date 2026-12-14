@@ -49,7 +49,7 @@ npx skills add cloudflare/skills --skill cf-cli --global
 npx skills add leynier/telegram-cli --skill clitg --global
 npx skills add vercel-labs/agent-desktop --skill agent-desktop --global
 npx skills add vercel-labs/agent-browser --skill agent-browser --global
-npx skills add software-mansion/argent --skill argent-android-emulator-setup --skill argent-device-interact --skill argent-settings-permissions --skill argent-test-ui-flow --skill argent-create-flow --skill argent-qa-flows --skill argent-screenshot-diff --skill argent-screen-recording --skill argent-native-profiler --skill argent-ios-simulator-setup --global
+npx skills add software-mansion/argent --skill argent-ui-testing --skill argent-targets --skill argent-create-e2e --skill argent-profiler --global
 npx skills add ayghri/i-have-adhd --skill i-have-adhd --global
 npx skills add leynier/portifact --skill portifact --global
 npx skills add vercel-labs/portless --skill portless --skill oauth --global
@@ -163,7 +163,7 @@ curl -fsSL https://raw.githubusercontent.com/leynier/leystack/main/AGENTS.md -o 
 | [leynier/telegram-cli](https://github.com/leynier/telegram-cli) | `clitg` |
 | [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) | `agent-desktop` |
 | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | `agent-browser` |
-| [software-mansion/argent](https://github.com/software-mansion/argent) | `argent-android-emulator-setup` `argent-device-interact` `argent-settings-permissions` `argent-test-ui-flow` `argent-create-flow` `argent-qa-flows` `argent-screenshot-diff` `argent-screen-recording` `argent-native-profiler` `argent-ios-simulator-setup` |
+| [software-mansion/argent](https://github.com/software-mansion/argent) | `argent-ui-testing` `argent-targets` `argent-create-e2e` `argent-profiler` |
 | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | `i-have-adhd` |
 | [leynier/portifact](https://github.com/leynier/portifact) | `portifact` |
 | [vercel-labs/portless](https://github.com/vercel-labs/portless) | `portless` `oauth` |

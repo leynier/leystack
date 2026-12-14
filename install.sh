@@ -26,7 +26,7 @@ add cloudflare/skills --skill cf-cli
 add leynier/telegram-cli --skill clitg
 add vercel-labs/agent-desktop --skill agent-desktop
 add vercel-labs/agent-browser --skill agent-browser
-add software-mansion/argent --skill argent-android-emulator-setup --skill argent-device-interact --skill argent-settings-permissions --skill argent-test-ui-flow --skill argent-create-flow --skill argent-qa-flows --skill argent-screenshot-diff --skill argent-screen-recording --skill argent-native-profiler --skill argent-ios-simulator-setup
+add software-mansion/argent --skill argent-ui-testing --skill argent-targets --skill argent-create-e2e --skill argent-profiler
 add ayghri/i-have-adhd --skill i-have-adhd
 add leynier/portifact --skill portifact
 add vercel-labs/portless --skill portless --skill oauth
